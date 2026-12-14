@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>NEXORA — Learn without limits</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131c;--panel:#191e2b;--panel2:#202738;--text:#f3f5fb;--muted:#a3aec2;--line:#30394d;--accent:#8b7cff;--accent2:#54c6d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    button{font:inherit;cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+    aside{border-right:1px solid var(--line);padding:28px 18px;background:#121722;display:flex;flex-direction:column;gap:28px}
+    .brand{font-size:25px;font-weight:800;letter-spacing:2px}.tag{font-size:12px;color:var(--muted);margin-top:2px}
+    nav{display:grid;gap:8px}.nav-btn{border:0;background:transparent;color:var(--muted);padding:12px 14px;text-align:left;border-radius:10px}
+    .nav-btn:hover,.nav-btn.active{background:var(--panel2);color:var(--text)}.nav-btn.active{box-shadow:inset 3px 0 var(--accent)}
+    .side-note{margin-top:auto;color:var(--muted);font-size:12px}
+    main{padding:34px clamp(18px,5vw,64px);max-width:1200px;width:100%;margin:auto}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.eyebrow{color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+    h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 10px}.sub{color:var(--muted);margin:0;max-width:650px}
+    .avatar{width:42px;height:42px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;border:1px solid var(--line);font-weight:700}
+    .hero{padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#20263a,#191e2b 65%);margin-bottom:24px}
+    .hero h2{font-size:24px;margin:0 0 8px}.hero p{color:var(--muted);margin:0 0 18px}
+    .primary{background:var(--accent);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700}.primary:hover{filter:brightness(1.1)}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;color:var(--text);width:100%;transition:.15s}
+    .tile:hover{border-color:var(--accent);transform:translateY(-2px)}.tile strong{display:block;font-size:17px;margin-bottom:4px}.tile span{color:var(--muted);font-size:13px}
+    .tile .symbol{font-size:22px;margin-bottom:10px;display:block}
+    .view{display:none}.view.active{display:block}.back{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 12px;border-radius:9px;margin-bottom:20px}
+    .empty{padding:28px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+    .subject-list{display:grid;gap:10px}.subject-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    .subject-row button{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px}
+    @media(max-width:720px){.app{display:block}aside{padding:14px 16px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:21px}nav{display:flex;overflow-x:auto;gap:6px}.nav-btn{white-space:nowrap;padding:9px 12px;font-size:13px}.side-note{display:none}main{padding:24px 16px}.top{margin-bottom:24px}.grid{grid-template-columns:1fr}.hero{padding:22px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div><div class="brand">NEXORA</div><div class="tag">Think beyond. Learn without limits.</div></div>
+      <nav aria-label="Navigasi utama">
+        <button class="nav-btn active" data-view="home">⌂ &nbsp; Main Menu</button>
+        <button class="nav-btn" data-view="subjects">▦ &nbsp; Subjects</button>
+        <button class="nav-btn" data-view="roadmap">⌁ &nbsp; My Roadmap</button>
+        <button class="nav-btn" data-view="community">◎ &nbsp; Community</button>
+        <button class="nav-btn" data-view="profile">◉ &nbsp; Profile</button>
+      </nav>
+      <div class="side-note">NEXORA · Ruang belajar olimpiade</div>
+    </aside>
+    <main>
+      <div class="top"><div><div class="eyebrow">Learning platform</div><h1 id="page-title">Selamat datang di NEXORA.</h1><p class="sub" id="page-subtitle">Pilih apa yang ingin kamu pelajari dan mulai bangun kemampuanmu.</p></div><div class="avatar" aria-label="Profil">N</div></div>
+      <section class="view active" id="home">
+        <div class="hero"><h2>Belajar sesuai arahmu.</h2><p>Mulai dari satu bidang, pelajari konsepnya, lalu kembangkan kemampuanmu selangkah demi selangkah.</p><button class="primary" data-go="subjects">Jelajahi Subjects →</button></div>
+        <div class="section-head"><h2>Menu utama</h2></div>
+        <div class="grid">
+          <button class="tile" data-go="subjects"><span class="symbol">▦</span><strong>Subjects</strong><span>Pilih mata pelajaran yang ingin dipelajari.</span></button>
+          <button class="tile" data-go="roadmap"><span class="symbol">⌁</span><strong>My Roadmap</strong><span>Lihat dan kelola jalur belajarmu.</span></button>
+          <button class="tile" data-go="community"><span class="symbol">◎</span><strong>Community Roadmap</strong><span>Jelajahi roadmap dari komunitas.</span></button>
+          <button class="tile" data-go="profile"><span class="symbol">◉</span><strong>Profile</strong><span>Informasi profil pengguna.</span></button>
+        </div>
+      </section>
+      <section class="view" id="subjects">
+        <div class="section-head"><h2>Pilih mata pelajaran</h2></div>
+        <div class="subject-list">
+          <div class="subject-row"><div><strong>Matematika</strong><div class="tag">Logika, bilangan, geometri, dan lainnya</div></div><button data-subject="Matematika">Pilih</button></div>
+          <div class="subject-row"><div><strong>IPA</strong><div class="tag">Fisika, biologi, dan kimia</div></div><button data-subject="IPA">Pilih</button></div>
+          <div class="subject-row"><div><strong>IPS</strong><div class="tag">Sejarah, geografi, dan ekonomi</div></div><button data-subject="IPS">Pilih</button></div>
+          <div class="subject-row"><div><strong>Informatika</strong><div class="tag">Algoritma, pemrograman, dan logika</div></div><button data-subject="Informatika">Pilih</button></div>
+        </div>
+      </section>
+      <section class="view" id="roadmap"><div class="section-head"><h2>My Roadmap</h2></div><div class="empty">Roadmap pribadimu akan muncul di sini.<br><br><button class="primary" data-action="roadmap">Buat roadmap</button></div></section>
+      <section class="view" id="community"><div class="section-head"><h2>Community Roadmap</h2></div><div class="empty">Belum ada roadmap yang dipublikasikan komunitas.</div></section>
+      <section class="view" id="profile"><div class="section-head"><h2>Profile</h2></div><div class="empty">Profil pengguna akan tersedia setelah sistem akun dibuat.</div></section>
+    </main>
+  </div>
+  <script>
+    const titles={home:["Selamat datang di NEXORA.","Pilih apa yang ingin kamu pelajari dan mulai bangun kemampuanmu."],subjects:["Subjects","Pilih bidang yang ingin kamu pelajari."],roadmap:["My Roadmap","Atur perjalanan belajarmu sendiri."],community:["Community Roadmap","Roadmap yang dibagikan oleh komunitas."],profile:["Profile","Informasi pengguna NEXORA."]};
+    function showView(name){if(!titles[name])return;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));document.getElementById("page-title").textContent=titles[name][0];document.getElementById("page-subtitle").textContent=titles[name][1];history.replaceState(null,"","#"+name);window.scrollTo({top:0,behavior:"smooth"});}
+    document.addEventListener("click",e=>{const nav=e.target.closest("[data-view]");if(nav){showView(nav.dataset.view);return;}const go=e.target.closest("[data-go]");if(go){showView(go.dataset.go);return;}const subject=e.target.closest("[data-subject]");if(subject){alert("Kamu memilih "+subject.dataset.subject+". Halaman materi akan dibuat pada tahap berikutnya.");return;}const action=e.target.closest("[data-action]");if(action){alert("Fitur pembuatan roadmap akan dibuat pada tahap berikutnya.");}});
+    const initial=location.hash.slice(1);showView(titles[initial]?initial:"home");
+  </script>
+</body>
+</html>
